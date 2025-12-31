@@ -1,0 +1,26 @@
+firewall:
+  name: "your_firewall_name"
+  version: "1.0"
+  default_action: DROP
+
+  rules:
+    - id: allow_ssh_internal
+      priority: 1
+      action: ALLOW
+      protocol: TCP
+      source:
+        ip: "192.168.1.0/24"
+      destination:
+        port: 22
+    
+    - id : allow_all_udp
+      priority: 3
+      action: ALLOW
+      protocol: UDP
+
+    - id: block_http
+      priority: 2
+      action: DROP
+      protocol: TCP
+      destination:
+        port: 80
